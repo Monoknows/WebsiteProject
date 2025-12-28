@@ -1,0 +1,157 @@
+:root {
+  /* Typography base */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Color scheme (dark mode by default) */
+  color-scheme: dark light;
+
+  /* Dark mode palette (default) - deep/dark red tones */
+  --bg: #0f0a0a;
+  --surface: #1a0f0f;
+  --card: #241213;
+  --accent: #ef4444; /* red-500 */
+  --accent-600: #b91c1c; /* red-700 */
+  --accent-400: #fb7185; /* lighter */
+  --muted: rgba(255, 255, 255, 0.82);
+  --muted-2: rgba(255, 255, 255, 0.65);
+  --text-color: #fff8f7;
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+/* Light mode overrides */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fff5f5; /* very light red */
+    --surface: #ffffff;
+    --card: #fff1f1;
+    --accent: #ef4444;
+    --accent-600: #991b1b;
+    --accent-400: #fca5a5;
+    --muted: #521111;
+    --muted-2: #7a1f1f;
+    --text-color: #2b0b0b;
+    --glass: rgba(11, 6, 6, 0.02);
+  }
+}
+
+/* Core page styling */
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Simple button reset used by components */
+.btn {
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-400) 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.25);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-color);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Cards and surfaces */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--card);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+/* Headings */
+h1 {
+  font-size: 2.4rem;
+  line-height: 1.05;
+  margin: 0;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* Utility for muted text */
+.muted {
+  color: var(--muted-2);
+}
+
+/* Responsive helpers for the landing page */
+.landing-hero {
+  max-width: 1100px;
+  margin: 3.5rem auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2rem;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+@media (max-width: 540px) {
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.screenshot {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(0, 0, 0, 0.08)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
